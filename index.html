@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👶 Трекер сна ребенка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👶 Трекер сна</h1>
+            <p class="subtitle">Возраст: <span id="babyAge">7 недель</span></p>
+        </header>
+
+        <!-- Быстрые кнопки -->
+        <section class="quick-actions">
+            <button id="btnSleepStart" class="btn btn-sleep">😴 Начать сон</button>
+            <button id="btnSleepEnd" class="btn btn-wake">☀️ Проснулся</button>
+            <button id="btnFeed" class="btn btn-feed">🍼 Кормление</button>
+            <button id="btnDiaper" class="btn btn-diaper">💩 Подгузник</button>
+        </section>
+
+        <!-- Форма добавления записи -->
+        <section class="add-record" id="addRecordSection" style="display:none;">
+            <h3>📝 Добавить запись</h3>
+            <form id="recordForm">
+                <div class="form-group">
+                    <label>Тип:</label>
+                    <select id="recordType" required>
+                        <option value="sleep">Сон</option>
+                        <option value="feed">Кормление</option>
+                        <option value="diaper">Подгузник</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Начало:</label>
+                    <input type="time" id="startTime" required>
+                </div>
+                <div class="form-group" id="endTimeGroup">
+                    <label>Конец:</label>
+                    <input type="time" id="endTime">
+                </div>
+                <div class="form-group">
+                    <label>Примечание:</label>
+                    <input type="text" id="note" placeholder="Например: хорошо поел">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-save">💾 Сохранить</button>
+                    <button type="button" class="btn btn-cancel" id="cancelBtn">Отмена</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Статистика за сегодня -->
+        <section class="stats">
+            <h3>📊 Статистика за сегодня</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalSleep">0ч 0м</span>
+                    <span class="stat-label">Дневной сон</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="sleepCount">0</span>
+                    <span class="stat-label">Кол-во снов</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="feedCount">0</span>
+                    <span class="stat-label">Кормлений</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="diaperCount">0</span>
+                    <span class="stat-label">Подгузников</span>
+                </div>
+            </div>
+            <div class="norm-check" id="normCheck">
+                <span class="norm-status">⏳ Норма сна: 15-17 часов</span>
+            </div>
+        </section>
+
+        <!-- Записи за сегодня -->
+        <section class="records">
+            <h3>📋 Записи за сегодня</h3>
+            <div id="recordsList" class="records-list"></div>
+        </section>
+
+        <!-- Выбор даты -->
+        <section class="date-selector">
+            <button id="prevDay" class="btn btn-small">◀</button>
+            <input type="date" id="selectedDate">
+            <button id="nextDay" class="btn btn-small">▶</button>
+        </section>
+
+        <!-- Экспорт данных -->
+        <section class="export-section">
+            <button id="exportBtn" class="btn btn-export">📥 Экспорт в CSV</button>
+            <button id="clearBtn" class="btn btn-danger">🗑️ Очистить все</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
